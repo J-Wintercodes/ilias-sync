@@ -1,0 +1,42 @@
+# Beliebiger lokaler Zielordner. Das kann ein von Google Drive eingebundener
+# Ordner sein, muss es aber nicht.
+google_drive_path: "/Users/DEIN_BENUTZERNAME/Documents/ILIAS Downloads"
+
+# Bei gueltiger Session kann der Playwright-Browser unsichtbar laufen. Fuer einen manuellen
+# Login wird unabhaengig davon automatisch ein sichtbares Fenster geoeffnet.
+headless: true
+
+# Separates Playwright-Profil; das normale Browserprofil wird nicht verwendet.
+browser: "firefox"
+
+# Optional und weniger restriktiv: Zugangsdaten nur im isolierten Firefox-
+# Passwortspeicher sichern. Niemals in YAML, SQLite oder Quellcode.
+remember_browser_login: false
+
+# Optional: Einen eindeutigen Login-Knopf auf offiziellen uni-mannheim.de-
+# Seiten anklicken, aber nur wenn Firefox das Passwort bereits ausgefuellt hat.
+auto_submit_saved_login: false
+
+# 0 = aus. Kürzestes automatisches Intervall ist 60 Minuten.
+sync_interval_minutes: 0
+
+# Benachrichtigung nach einem über die Menüleiste gestarteten Vorgang.
+notifications: true
+
+# Optional: Dateitypen nicht herunterladen. Auch in der App unter
+# Einstellungen -> Dateitypen ausschließen änderbar.
+excluded_extensions: []
+
+courses:
+  - name: "Formale Grundlagen der Informatik"
+    url: "ILIAS_KURS_URL_HIER"
+    target_folder: "Formale Grundlagen der Informatik"
+    enabled: true
+    # Optional: Fehlt dieses Feld, werden alle Ordner synchronisiert.
+    # Eine leere Liste synchronisiert nur Dateien direkt auf Kursebene.
+    # include_folders: ["Vorlesung", "Übungen"]
+
+  - name: "Programmierung"
+    url: "ILIAS_KURS_URL_HIER"
+    target_folder: "Programmierung"
+    enabled: true

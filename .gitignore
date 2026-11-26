@@ -1,0 +1,37 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local credentials, browser state and runtime data must never be committed.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.log
+.ilias-sync/
+browser-profile/
+logs/
+inspections/
+playwright-storage-state.json
+courses.json
+
+# Contains machine-specific paths and real course URLs.
+config.yaml
+
+# Optional user-selected inspect output in the repository.
+inspection-*.json
