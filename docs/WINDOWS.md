@@ -1,13 +1,12 @@
 # ILIAS Sync unter Windows installieren
 
-Diese Anleitung ist für Windows x64. Die Windows-Oberfläche ist implementiert;
-der Installer muss auf einem Windows-Rechner gebaut werden. Ein macOS-DMG
-funktioniert unter Windows nicht.
+Diese Anleitung ist für Windows x64. Ein macOS-DMG funktioniert unter Windows
+nicht.
 
 ## Für Nutzer: fertige Windows-App
 
-Wenn du eine `ILIAS-Sync-<Version>-Windows-x64-Setup.exe` vom Projektinhaber
-erhalten hast:
+Die aktuelle `ILIAS-Sync-<Version>-Windows-x64-Setup.exe` liegt auf der
+[Releases-Seite](https://github.com/J-Wintercodes/ilias-sync/releases/latest).
 
 1. Prüfe, dass die Datei aus einer vertrauenswürdigen Quelle stammt. Vergleiche
    nach Möglichkeit den SHA-256-Wert mit `SHA256SUMS-Windows.txt` aus demselben
@@ -44,27 +43,25 @@ Nicht signierte Test-Builds können eine Windows-Sicherheitswarnung auslösen.
 Prüfe Herkunft und Prüfsumme, bevor du einen solchen Build ausführst. Für eine
 warnungsarme allgemeine Verteilung ist eine Windows-Code-Signatur nötig.
 
-## Für Mitwirkende: aus dem privaten Repository bauen
+## Für Mitwirkende: selbst bauen
 
-Du brauchst einen GitHub-Zugang mit Zugriff auf das private Repository, Git,
-Windows x64 und Python 3.12. Für einen normalen `Setup.exe`-Installer zusätzlich
+Du brauchst Git, Windows x64 und Python 3.12. Für einen normalen `Setup.exe`-Installer zusätzlich
 [Inno Setup 6](https://jrsoftware.org/isinfo.php) installieren. Ohne Inno Setup
 erzeugt das Skript trotzdem eine portable ZIP-Datei.
 
 In PowerShell:
 
 ```powershell
-git clone https://github.com/alex3r45u/ileas-sync.git
-cd ileas-sync
+git clone https://github.com/J-Wintercodes/ilias-sync.git
+cd ilias-sync
 .\scripts\build_windows_app.ps1
 ```
 
 Das Skript erstellt die virtuelle Python-Umgebung selbst, installiert die
 Abhängigkeiten und Playwright-Firefox und erzeugt die Ausgaben unter
 `dist\release\`. Eine gebaute `Setup.exe` oder ZIP kann an Nutzer weitergegeben
-werden; diese benötigen dann weder Python noch Firefox. Die Windows-Builds
-werden **nicht** auf dem Mac erzeugt und sind noch nicht auf einem echten
-Windows-Rechner verifiziert.
+werden; diese benötigen dann weder Python noch Firefox. Windows-Builds
+lassen sich nur unter Windows erzeugen, nicht auf dem Mac.
 
 Für einen Start direkt aus dem Quellcode statt als gebaute App:
 
